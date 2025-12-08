@@ -65,7 +65,9 @@ export class TasksService {
     this.setTasksItem(tasks)
   }
 
-  deleteTasks() {
-    this.localStorageService.clear()
+  deleteAllTasks() {
+    this.localStorageService.setItem('tasks', JSON.stringify([]))
   }
+
+  deleteSeveral(tasks: Task[]) {}
 }

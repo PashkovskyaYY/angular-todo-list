@@ -10,8 +10,13 @@ export class TaskComponent {
   @Input() taskId!: string
   @Input() taskTitle!: string
   @Output() deleted = new EventEmitter<string>()
+  @Output() completed = new EventEmitter<string>()
 
   onDeleteTask() {
     this.deleted.emit(this.taskId)
+  }
+
+  onCompleteTask() {
+    this.completed.emit(this.taskId)
   }
 }

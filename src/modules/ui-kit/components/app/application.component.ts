@@ -1,5 +1,4 @@
 import { Component } from '@angular/core'
-import { UpperCasePipe } from '@angular/common'
 import { MainPageComponent } from '../../../todo/pages/main-page/main-page.component'
 
 @Component({
@@ -7,7 +6,7 @@ import { MainPageComponent } from '../../../todo/pages/main-page/main-page.compo
   templateUrl: './application.component.html',
   styleUrls: ['./application.component.scss'],
   standalone: true,
-  imports: [UpperCasePipe, MainPageComponent],
+  imports: [MainPageComponent],
 })
 export class ApplicationComponent {
   title = 'todo-list'

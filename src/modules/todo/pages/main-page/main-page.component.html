@@ -1,1 +1,19 @@
-<p>main-page works!</p>
+<div class="container">
+  <input type="text" [formControl]="inputField" />
+  <button
+    type="button"
+    class="btn btn-primary"
+    [disabled]="inputField.invalid"
+    (click)="addTask()">
+    Add task
+  </button>
+  <button type="button" class="btn btn-primary" (click)="deleteAll()">
+    Delete all tasks
+  </button>
+  @for (task of tasks; track task.id) {
+  <app-task
+    [taskId]="task.id"
+    [taskTitle]="task.title"
+    (deleted)="deleteTask($event)"></app-task>
+  }
+</div>

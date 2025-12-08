@@ -1,5 +1,7 @@
 export interface Task {
   id: string
   title: string
-  completed?: boolean
+  completed: boolean
+  createdAt: number
+  updatedAt: number
 }

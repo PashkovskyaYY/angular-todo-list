@@ -31,12 +31,24 @@ export class TasksService {
     return this.getTasks().find(task => task.id === id)
   }
 
-  getTasks(): Task[] {
+  getTasks(
+    field: keyof Task = 'createdAt',
+    direction: 'asc' | 'desc' = 'desc'
+  ): Task[] {
     const tasks = this.getTasksItem()
+
     if (!tasks) {
       return []
     }
-    return JSON.parse(tasks)
+    const data: Task[] = JSON.parse(tasks)
+
+    return [...data].sort((a, b) => {
+      const valueA = a[field]
+      const valueB = b[field]
+      if (valueA < valueB) return direction === 'asc' ? -1 : 1
+      if (valueA > valueB) return direction === 'asc' ? 1 : -1
+      return 0
+    })
   }
 
   updateTask(newTask: Task) {
@@ -51,5 +63,9 @@ export class TasksService {
   deleteTask(id: string) {
     const tasks = this.getTasks().filter(task => task.id !== id)
     this.setTasksItem(tasks)
+  }
+
+  deleteTasks() {
+    this.localStorageService.clear()
   }
 }

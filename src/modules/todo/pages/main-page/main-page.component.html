@@ -14,6 +14,7 @@
   <app-task
     [taskId]="task.id"
     [taskTitle]="task.title"
-    (deleted)="deleteTask($event)"></app-task>
+    (deleted)="deleteTask($event)"
+    (completed)="completeTask($event)"></app-task>
   }
 </div>

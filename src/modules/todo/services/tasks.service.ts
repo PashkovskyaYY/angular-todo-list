@@ -8,12 +8,6 @@ import { LocalStorageService } from '../../ui-kit/services/local-storage.service
 export class TasksService {
   private localStorageService = inject(LocalStorageService)
 
-  private isEmptyTaskList(): boolean {
-    return this.getTasks().length === 0
-  }
-  private initTaskList(): void {
-    this.setTasksItem([])
-  }
   private getTasksItem() {
     return this.localStorageService.getItem('tasks')
   }
@@ -65,7 +59,7 @@ export class TasksService {
     this.setTasksItem(tasks)
   }
 
-  deleteTasks() {
-    this.localStorageService.clear()
+  deleteAllTasks() {
+    this.localStorageService.setItem('tasks', JSON.stringify([]))
   }
 }

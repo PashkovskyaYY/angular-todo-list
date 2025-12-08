@@ -47,7 +47,19 @@ export class MainPageComponent {
   }
 
   deleteAll() {
-    this.tasksService.deleteTasks()
-    this.tasks = []
+    this.tasksService.deleteAllTasks()
+    this.tasks = this.tasksService.getTasks()
+  }
+
+  completeTask(taskId: string) {
+    const task = this.tasksService.getTask(taskId)
+    if (task) {
+      this.tasksService.updateTask({
+        ...task,
+        completed: true,
+        updatedAt: new Date().getTime(),
+      })
+    }
+    this.tasks = this.tasksService.getTasks()
   }
 }

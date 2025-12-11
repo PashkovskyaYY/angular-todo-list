@@ -1,9 +1,23 @@
-<div class="container d-flex">
-  <input type="checkbox" />
+<div class="list-group-item d-flex justify-content-between align-items-center">
+  <div class="d-flex">
+    <input type="checkbox" />
 
-  <p>{{ taskTitle }}</p>
+    <p>{{ taskTitle }}</p>
+  </div>
 
-  <button (click)="onCompleteTask()">Yes</button>
+  <div class="d-flex justify-content-end">
+    <button
+      type="button"
+      class="btn btn-outline-success text-nowrap"
+      (click)="onCompleteTask()">
+      Yes
+    </button>
 
-  <button (click)="onDeleteTask()">Del</button>
+    <button
+      type="button"
+      class="btn btn-outline-danger text-nowrap"
+      (click)="onDeleteTask()">
+      Del
+    </button>
+  </div>
 </div>
